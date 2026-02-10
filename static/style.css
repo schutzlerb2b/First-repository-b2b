@@ -1,0 +1,167 @@
+/* ── Reset & base ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg: #faf7f2;
+    --card-bg: #ffffff;
+    --text: #2d2a26;
+    --text-muted: #78736b;
+    --accent: #5b8c5a;
+    --accent-hover: #4a7349;
+    --border: #e6e0d8;
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+/* ── Card container ──────────────────────────────────────────── */
+.container { width: 100%; max-width: 520px; }
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    box-shadow: 0 2px 16px rgba(0,0,0,.06);
+    text-align: center;
+    transition: opacity .3s ease;
+}
+
+.hidden { display: none; }
+
+/* ── Typography ──────────────────────────────────────────────── */
+h1 { font-size: 1.75rem; margin-bottom: .5rem; }
+h2 { font-size: 1.5rem; margin-bottom: .25rem; }
+.subtitle { color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.5; }
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn {
+    display: inline-block;
+    padding: .75rem 2rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:active { transform: scale(.97); }
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--bg); }
+
+/* ── Progress bar ────────────────────────────────────────────── */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    margin-bottom: .75rem;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width .35s ease;
+}
+.step-counter { font-size: .85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* ── Question slides ─────────────────────────────────────────── */
+.question-label {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.text-input {
+    width: 100%;
+    padding: .75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color .2s;
+}
+.text-input:focus { border-color: var(--accent); }
+
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.option-btn {
+    width: 100%;
+    padding: .75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    font-size: .95rem;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .2s, background .2s;
+}
+.option-btn:hover { border-color: var(--accent); background: #f0f7f0; }
+.option-btn.selected {
+    border-color: var(--accent);
+    background: #e8f3e8;
+    font-weight: 600;
+}
+
+/* ── Navigation ──────────────────────────────────────────────── */
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+/* ── Loading animation ───────────────────────────────────────── */
+.brew-animation { font-size: 3rem; margin-bottom: 1rem; }
+.tea-cup {
+    display: inline-block;
+    animation: bob 1.2s ease-in-out infinite;
+}
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.loading-text { color: var(--text-muted); }
+
+/* ── Result reveal ───────────────────────────────────────────── */
+.result-emoji { font-size: 3.5rem; margin-bottom: .75rem; }
+.result-name { margin-bottom: .25rem; }
+.result-tagline {
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+.result-description {
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+    color: var(--text);
+}
+
+/* ── Responsive tweaks ───────────────────────────────────────── */
+@media (max-width: 480px) {
+    .card { padding: 1.75rem 1.25rem; }
+    h1 { font-size: 1.4rem; }
+}
