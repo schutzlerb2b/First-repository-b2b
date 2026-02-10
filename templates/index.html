@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's Your Perfect Tea?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Landing / intro -->
+        <div id="intro" class="card">
+            <h1>What's Your Perfect Tea?</h1>
+            <p class="subtitle">Answer a few quick questions and we'll match you with the tea that fits your personality.</p>
+            <button class="btn" onclick="startQuiz()">Let's Brew This</button>
+        </div>
+
+        <!-- Quiz form (one question at a time) -->
+        <div id="quiz" class="card hidden">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="step-counter" class="step-counter"></p>
+
+            <form id="quiz-form">
+                {% for q in questions %}
+                <div class="question-slide hidden" data-step="{{ loop.index0 }}">
+                    <label class="question-label">{{ q.label }}</label>
+
+                    {% if q.type == "text" %}
+                    <input
+                        type="text"
+                        name="{{ q.name }}"
+                        placeholder="{{ q.placeholder }}"
+                        class="text-input"
+                        required
+                    />
+                    {% elif q.type == "select" %}
+                    <div class="options-grid">
+                        {% for value, label in q.options %}
+                        <button
+                            type="button"
+                            class="option-btn"
+                            data-name="{{ q.name }}"
+                            data-value="{{ value }}"
+                        >{{ label }}</button>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </form>
+
+            <div class="nav-buttons">
+                <button id="back-btn" class="btn btn-secondary hidden" onclick="prevStep()">Back</button>
+                <button id="next-btn" class="btn" onclick="nextStep()">Next</button>
+            </div>
+        </div>
+
+        <!-- Loading state -->
+        <div id="loading" class="card hidden">
+            <div class="brew-animation">
+                <span class="tea-cup">&#9749;</span>
+            </div>
+            <p class="loading-text">Brewing your perfect match&hellip;</p>
+        </div>
+
+        <!-- Result reveal -->
+        <div id="result" class="card hidden">
+            <div id="result-emoji" class="result-emoji"></div>
+            <h2 id="result-name" class="result-name"></h2>
+            <p id="result-tagline" class="result-tagline"></p>
+            <p id="result-description" class="result-description"></p>
+            <button class="btn" onclick="restart()">Try Again</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
